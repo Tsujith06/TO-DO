@@ -32,8 +32,15 @@
             var datetxt=document.createElement("p")
             datetxt.textContent=date.value
 
+            var dateonly=date.value.split("T")[0]
+            var timeonly=date.value.split("T")[1]
+            console.log(dateonly)
+            console.log(timeonly)
+            console.log(new Date(dateInput.value).toLocaleTimeString())
+
             var todotxt=document.createElement("p")
             todotxt.textContent=input.value
+            todotxt.className = "break-words max-w-[1102px]"
 
             var div=document.createElement("div")
             div.className="flex flex-col"
@@ -42,7 +49,7 @@
             var li=document.createElement("li");
             // li.textContent=input.value
             li.className="p-[15px] bg-[#F4f5fa] flex justify-between rounded-[10px] w-full"
-            
+
             var deletebtn=document.createElement("button");
             deletebtn.textContent="Delete"
             deletebtn.className="bg-[#FF0000] py-[10px] px-[20px] rounded-[5px] text-white font-semibold"
@@ -52,7 +59,8 @@
             })
 
             div.append(todotxt)
-            div.append(datetxt)
+            div.append("Due Date:"+" "+dateonly)
+            div.append("  Due Time:"+" "+new Date(dateInput.value).toLocaleTimeString())
             li.append(div)
             li.append(deletebtn)
             list.append(li)
